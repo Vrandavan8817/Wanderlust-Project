@@ -90,9 +90,24 @@ app.use("/listings/:id/reviews",reviewRouter);
 app.use("/",userRouter);
 
 
-const port = process.env.PORT || 8080;
-app.listen(port, () => {
-  console.log(`Server is listening on port ${port}`);
+// app.all("*", (req,res,next) => {
+//   next(new ExpressError(404, "Page Not Found!"))
+// })
+
+
+  app.use((err,req,res,next) => {
+    let{statusCode = 500,message = "something went wrong"} = err;
+    res.status(statusCode).render("error.ejs",{ message })
+    // res.status(statusCode).send(message);
+  })
+
+// const port = process.env.PORT || 8080;
+// app.listen(port, () => {
+//   console.log(`Server is listening on port ${port}`);
+// });
+
+
+
+app.listen(8080, () => {
+console.log("server is listening to part 8080");
 });
-
-
