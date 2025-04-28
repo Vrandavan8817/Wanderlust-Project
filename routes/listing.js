@@ -35,7 +35,7 @@ router.get("/new", isLoggedIn, listingController.renderNewForm );
 
 
 // Edit Route
-router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingController.editForm));
+router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingController.renderEditForm));
 
 
 module.exports = router;
